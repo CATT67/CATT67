@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Splatoon变声器</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+
+    <header class="hero">
+      <h1><span class="cyan">Splatoon</span><span class="magenta">变声器</span></h1>
+      <div class="catt-wrap" id="catt-wrap">
+        <a class="catt-link" id="catt-link" href="#" rel="noopener">@CATT</a>
+        <span class="catt-note">*仅供娱乐/发布平台需@作者或附链接</span>
+        <div class="catt-menu" id="catt-menu" hidden>
+          <a href="https://xhslink.cn/o/2ewvIH8u7w8" target="_blank" rel="noopener">小红书</a>
+          <a href="https://v.douyin.com/2bEmMfWEivE/" target="_blank" rel="noopener">抖音</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="播放控制">
+      <label class="switch">
+        <input type="checkbox" id="autoplay" checked>
+        <span>实时试听</span>
+      </label>
+    </section>
+
+    <main class="layout">
+      <aside class="card">
+        <h3>参数修改</h3>
+        <div id="params"></div>
+        <div class="param-row speed-row">
+          <div class="param-head">
+            <label for="speed">声音快慢</label>
+            <output id="speed-val">1.00×</output>
+          </div>
+          <input type="range" id="speed" min="0.5" max="2" step="0.05" value="1">
+        </div>
+      </aside>
+
+      <section>
+        <div class="card" id="drop-zone" tabindex="0" role="button" aria-label="上传音频或视频文件">
+          <h3>输入音频</h3>
+          <div class="drop-zone">
+            <div class="big" id="drop-hint">点击选择或拖入音频 / 视频文件（视频自动提取声音）</div>
+            <div class="file-duration" id="file-duration">时长：-- 秒</div>
+            <div class="file-meta" id="file-meta">未加载</div>
+            <div class="file-meta" id="file-name"></div>
+          </div>
+          <input type="file" id="file-input" accept="audio/*,video/*,.mp3,.wav,.ogg,.flac,.m4a,.aac,.mp4,.mov,.m4v,.webm,.3gp" style="display:none">
+        </div>
+
+        <div class="card">
+          <h3>播放</h3>
+          <div class="play-row">
+            <button id="play-wet" class="solid-cy" type="button">播放变声</button>
+            <button id="play-dry" type="button">播放原声</button>
+            <button id="stop" type="button">停止</button>
+            <span class="play-sep" aria-hidden="true"></span>
+            <button id="rec-start" class="solid-mg" type="button">开始录音</button>
+            <button id="rec-stop" type="button" disabled>停止</button>
+          </div>
+          <p id="now-playing">未播放</p>
+          <p id="status" class="status">等待上传音频</p>
+          <div class="viz-row">
+            <div class="viz-box"><canvas id="viz-wave" width="640" height="260" aria-label="实时波形"></canvas></div>
+            <div class="viz-box"><canvas id="viz-spectrum" width="640" height="260" aria-label="实时频谱"></canvas></div>
+          </div>
+          <div class="rec-status" id="rec-status">录完自动变声播放</div>
+          <details class="mic-panel" id="mic-panel">
+            <summary>麦克风权限设置</summary>
+            <div class="mic-body">
+              <div class="mic-status" id="mic-status">权限状态：检测中…</div>
+              <button id="mic-request" class="solid-cy" type="button">请求麦克风权限</button>
+              <p class="mic-hint">若提示“已被拒绝”，请点浏览器地址栏左侧的锁 / 权限图标，找到麦克风改为“允许”，再点上方按钮重试。</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="card">
+          <h3>导出</h3>
+          <div class="export-row">
+            <button id="export-wav" class="solid-cy" type="button">导出 WAV</button>
+            <button id="export-video" class="solid-mg" type="button">导出视频</button>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+
+  <div id="flash" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="video-modal" hidden>
+    <div class="modal-mask" id="video-modal-mask"></div>
+    <div class="modal-box">
+      <h3>导出视频画面</h3>
+      <p class="modal-tip">选择视频里显示的画面：</p>
+      <div class="modal-actions">
+        <button id="video-wave" class="solid-cy" type="button">左边 · 波形</button>
+        <button id="video-spectrum" class="solid-mg" type="button">右边 · 频谱</button>
+        <button id="video-cancel" type="button">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="export-progress" hidden>
+    <div class="modal-mask"></div>
+    <div class="modal-box">
+      <h3>正在导出视频…</h3>
+      <p class="modal-tip" id="export-progress-text">准备中…</p>
+      <div class="progress-bar"><div class="progress-fill" id="export-progress-fill"></div></div>
+      <div class="modal-actions">
+        <button id="export-cancel" type="button">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/dsp.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
